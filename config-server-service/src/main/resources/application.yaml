@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: config-server-service
+  profiles:   # This means that where are reading the config like classpath, filesystem, gitHub
+    active: git # This will load the config from the git
+  cloud:
+    config:
+      server:
+        git:
+          uri: "https://github.com/zohaibGit1/Foodie-Application-Backend-With-AI-Integration-.git"  # This tell the where the configuration is loaded
+          timeout: 10
+          force-pull: true  # It will fetch the latest changes from the git remote repository
+          defaultLabel: main # This will fetch the configuration from the main branches
+          clone-on-start: true # This will clone
+server:
+  port: 9999
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+encrypt:  # This key will be used for the encryption for purpose
+  key: "ajknadkfnakfnadklfnadkfnakfnaofalknadjbdaklnadiofbadklfnaskfna"
+
+
+# For the class path and we have the configuration
+#spring:
+#  application:
+#    name: config-server-service
+#  profiles:   # This means that where are reading the config like classpath, filesystem, gitHub
+#    active: native
+#  cloud:
+#    config:
+#      server:
+#        native:
+#          search-locations: "classpath:/config"  # This tell the where the configuration is loaded
+
+

@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: "order-service"
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/order_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  # Rabbit Mq Configuration
+  # Since we have to publish the data then we have to the o/p binding.
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  # Configuration for the binding.
+  cloud:
+    stream:
+      bindings:  # Inside this we can tell the binding name
+        orderCreated-out-0:  # This is the syntax for the binding o/p binding where out mean o/p binding.
+        # This is spring cloud stream binding now we have to tell to rabbit mq
+          destination: order.event  # Exchange where data has to send
+          content-type: application/json
+          group: ${spring.application.name} # Mtlb saare msg jo is binding se jaayege ek group me jaayege
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 7777
+
+

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: payment-delivery-service
+  cloud:
+    stream:
+      bindings:
+        paymentEvent-in-0:  # binding ka naam  in ka mtlb binder read krge events from the broker
+          # Aur isse hi binding ka use krge data to read krne ka liye
+          destination: order.event      # Ye batyega ki kaha se read krna hai ye event ka naam same hoga jaha pe event push kiya
+          content-type: application/json
+          group: ${spring.application.name}
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 9090
+
+

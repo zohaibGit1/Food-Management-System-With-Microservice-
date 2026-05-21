@@ -1,0 +1,91 @@
+  spring:
+    application:
+      name: api-gateway
+    security:
+      oauth2:
+        resourceserver:
+          jwt:
+            jwk-set-uri: http://localhost:8080/realms/Substring-Application/protocol/openid-connect/certs
+
+    cloud:     # This properties will automatically create the routes in the api gateway
+      gateway:
+      # Time based Configuration for the Http timeouts configuration
+        httpclient:
+          connect-timeout: 10000 # Ek service ko dusri service se connect hone mei kitna time lgega
+          response-timeout: 5s   # Age itni der mei response na mile toh error ya custom response dedo
+        # I am commenting this because i have configured the routes in the java class
+        # so in the actuator there are duplicate routes showing
+        # And i am implementing the circuit breaker pattern also
+        # that is easy to use in the java configuration where i have configured the routes
+        # because of which i am commenting the routes
+#        routes:
+#          - id: food-service   # Unique route identifier (used for logs, monitoring, actuator; NOT used for matching requests)
+#            uri: lb://FOOD-SERVICE   # Load-balanced URI → resolves service instances via Eureka/DiscoveryClient
+#            predicates: # Conditions to match incoming requests
+#              - Path=/FOOD-SERVICE/**   # Matches requests with this path and routes them to FOOD-SERVICE
+#            filters:
+#              - RewritePath=/FOOD-SERVICE/?(?<segment>.*), /$\{segment}
+#              - AddRequestHeader=Authorization, 12345
+#
+#          - id: restaurant-service   # Unique identifier for this route
+#            uri: lb://RESTAURANT-SERVICE   # Routed to RESTAURANT-SERVICE via service discovery
+#            predicates:
+#              - Path=/RESTAURANT-SERVICE/**   # Matches this path and forwards request to RESTAURANT-SERVICE
+#            filters:
+#              - RewritePath=/RESTAURANT-SERVICE/?(?<segment>.*), /$\{segment}
+#
+#          - id: user-service
+#            uri: lb://USER-SERVICE
+#            predicates:
+#              - Path=/USER-SERVICE/**
+#            filters:
+#              - RewritePath=/USER-SERVICE/?(?<segment>.*), /$\{segment}
+#        server:
+#          webflux:
+#            discovery:
+#              locator:
+#                enabled: false
+
+  eureka:    # This register the service in the service registry
+    client:
+      service-url:
+        defaultZone: http://localhost:8761/eureka
+    instance:
+      prefer-ip-address: true
+
+  server:
+    port: 9096
+
+  # This will include all the endpoints of the actuator
+  management:
+    endpoint: # we have to provide the access to the api gateway endpoint.
+      gateway:
+        access: read-only
+    endpoints:
+      web:
+        exposure:
+          include: "*"
+    info:
+      env:
+        enabled: true
+
+  # If we set info without env enabled true as above it will not set the info
+  info:
+    app:
+      name: "Api Gateway"
+      description: "This is api gateway common entry point"
+      version: "1.0.0"
+
+# Configuration for the resilience 4j
+# default mean if I apply an any circuit breaker pattern on any routes in the configuration
+# These configuration will be applied to them by default
+  resilience4j:
+    circuitbreaker:
+      configs:
+        default:
+          slidingWindowSize: 10
+          waitDurationInOpenState: 10s
+          failureRateThreshold: 50
+          permittedNumberOfCallsInHalfOpenState: 3
+
+

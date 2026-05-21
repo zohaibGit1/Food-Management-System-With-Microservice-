@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: "restaurant-service"
+  config: # Importing configuration from the config server in the restaurant-service.
+    import: "configserver:http://localhost:9999/"
+  profiles:
+    active: dev

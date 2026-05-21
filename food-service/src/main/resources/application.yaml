@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: "food-service"
+  config:   # Importing configuration from the config server in the food-service.
+    import:  "configserver:http://localhost:9999/"
+
+ # This property will wrap all the method with the circuit breaker annotations
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
+# Configuration for the circuit breaker pattern in the food-service
+#  resilience4j:
+#    circuitbreaker:
+#      configs:
+#        default:
+#          slidingWindowSize: 10
+#          minimumNumberOfCalls: 10
+#          failureRateThreshold: 50
+#          waitDurationInOpenState: 10s
+#
+#      instances:
+#        RESTAURANT-SERVICE:
+#          baseConfig: default
+

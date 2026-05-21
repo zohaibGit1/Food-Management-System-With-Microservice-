@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    # Update the URL with your database server host and name
+    url: jdbc:mysql://localhost:3306/user_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # Options: create, create-drop, validate, update
+      ddl-auto: update
+    show-sql: true # Prints SQL statements to the console for debugging
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+server:
+  port: 9093
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+
